@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Larger, clearer global text scale across the entire website */
+  --text-xs: 0.84rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.96rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1.075rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.225rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 1.65rem;
+  --text-2xl--line-height: 1.28;
+  --text-3xl: 2.05rem;
+  --text-3xl--line-height: 1.22;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 1.15;
+  --text-5xl: 3.15rem;
+  --text-5xl--line-height: 1.1;
+
+  /* Crisp, slightly bolder typography hierarchy site-wide */
+  --font-weight-normal: 550;
+  --font-weight-medium: 600;
+  --font-weight-semibold: 700;
+  --font-weight-bold: 800;
+  --font-weight-extrabold: 800;
+}
+
+@layer base {
+  html {
+    font-size: 16.5px;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 17px;
+    }
+  }
+
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 560;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 800;
+  }
+
+  button, a, label, th, input, textarea, select {
+    font-weight: 600;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 600;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mandatory rainbow-gradient animated welcome banner for logged-in Google users */
+@keyframes rainbowShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.welcome-rainbow-text {
+  background: linear-gradient(
+    90deg,
+    #ef4444,
+    #f97316,
+    #eab308,
+    #22c55e,
+    #06b6d4,
+    #3b82f6,
+    #8b5cf6,
+    #ec4899,
+    #ef4444
+  );
+  background-size: 250% 250%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbowShift 6s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-rainbow-text {
+    animation: none;
+  }
+}

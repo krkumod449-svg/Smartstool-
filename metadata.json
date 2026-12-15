@@ -1,0 +1,11 @@
+{
+  "name": "All-in-One Smart Tools",
+  "description": "All Your Digital Tools in One Place – Free, Fast & Smart. PDF tools, AI creator, calculators, resume builder, government schemes, image tools, jobs, YouTube creator tools, education, and travel planner.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
